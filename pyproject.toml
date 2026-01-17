@@ -1,0 +1,37 @@
+[tool.poetry]
+name = "tz_project"
+version = "0.1.0"
+description = "Test assignment: short links + registration/sales backend"
+authors = ["Candidate <candidate@example.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+django = "^5.1.4"
+djangorestframework = "^3.15.2"
+psycopg = {extras = ["binary"], version = "^3.3.2"}
+python-dotenv = "^1.0.1"
+openpyxl = "^3.1.5"
+celery = "^5.6.2"
+redis = "^7.1.0"
+qrcode = "^8.2"
+cairosvg = "^2.8.2"
+requests = "^2.32.5"
+lxml = "^6.0.2"
+bs4 = "^0.0.2"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.8.4"
+pytest = "^8.3.4"
+pytest-django = "^4.9.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+fix = true
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py", "*_test.py", "tests.py"]
+addopts = "-q"
